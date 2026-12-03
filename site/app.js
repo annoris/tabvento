@@ -1690,3 +1690,154 @@ setInterval(refresh, 1400);
 document.addEventListener('visibilitychange', () => {
 	if (!document.hidden) refresh();
 });
+
+(() => {
+	const SOLANA_WALLET = '3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm';
+	const GITHUB_ISSUE_BASE = 'https://github.com/annoris/tabvento/issues/new';
+	const solDialog = $('#solana-dialog');
+	if (!solDialog) return;
+
+	const closeBtn = $('#close-solana-dialog');
+	const copyBtn = $('#solana-modal-copy');
+	const proofForm = $('#solana-proof-form');
+	const githubInput = $('#solana-proof-github');
+	const txInput = $('#solana-proof-tx');
+	const txPreview = $('#solana-tx-preview');
+	const txPreviewLink = $('#solana-tx-preview-link');
+	const proofFeedback = $('#solana-proof-feedback');
+
+	const normalizeSolanaSignature = (raw) => {
+		const trimmed = String(raw || '').trim();
+		if (!trimmed) return '';
+		const urlMatch = trimmed.match(/\/tx\/([1-9A-HJ-NP-Za-km-z]{32,128})/i);
+		const candidate = urlMatch ? urlMatch[1] : trimmed.split(/[?#\s]/)[0];
+		return /^[1-9A-HJ-NP-Za-km-z]{32,128}$/.test(candidate) ? candidate : '';
+	};
+
+	const updateTxPreview = () => {
+		if (!txPreview || !txPreviewLink || !txInput) return;
+		const sig = normalizeSolanaSignature(txInput.value);
+		if (sig) {
+			const url = `https://solscan.io/tx/${sig}`;
+			txPreviewLink.href = url;
+			txPreviewLink.textContent = url;
+			txPreview.hidden = false;
+		} else {
+			txPreview.hidden = true;
+			txPreviewLink.removeAttribute('href');
+			txPreviewLink.textContent = '';
+		}
+	};
+
+	document.querySelectorAll('[data-open-solana-modal]').forEach((trigger) => {
+		trigger.addEventListener('click', () => {
+			if (document.body.classList.contains('menu-open')) {
+				document.body.classList.remove('menu-open');
+				const menuBtn = $('#menu-toggle');
+				if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+			}
+			if (proofFeedback) {
+				proofFeedback.hidden = true;
+				proofFeedback.textContent = '';
+				proofFeedback.classList.remove('is-error');
+			}
+			if (!solDialog.open) {
+				solDialog.showModal();
+			}
+		});
+	});
+
+	if (closeBtn) {
+		closeBtn.addEventListener('click', () => {
+			if (solDialog.open) solDialog.close();
+		});
+	}
+
+	solDialog.addEventListener('click', (event) => {
+		if (event.target === solDialog) {
+			solDialog.close();
+		}
+	});
+
+	if (copyBtn) {
+		let resetTimer = null;
+		copyBtn.addEventListener('click', async () => {
+			const address =
+				$('#solana-modal-address')?.textContent?.trim() || SOLANA_WALLET;
+			try {
+				if (navigator.clipboard?.writeText) {
+					await navigator.clipboard.writeText(address);
+				}
+			} catch {
+				// Fallback handled via feedback below
+			}
+			copyBtn.textContent = 'COPIED ✓';
+			copyBtn.classList.add('copied');
+			toast(
+				tr(
+					'toast.walletCopied',
+					'Cartera de Solana copiada al portapapeles.',
+					'Solana wallet copied to clipboard.',
+				),
+			);
+			if (resetTimer) clearTimeout(resetTimer);
+			resetTimer = setTimeout(() => {
+				copyBtn.textContent = 'COPY ADDRESS';
+				copyBtn.classList.remove('copied');
+			}, 2200);
+		});
+	}
+
+	if (txInput) {
+		txInput.addEventListener('input', () => {
+			updateTxPreview();
+			if (proofFeedback && !proofFeedback.hidden) {
+				proofFeedback.hidden = true;
+				proofFeedback.classList.remove('is-error');
+			}
+		});
+	}
+
+	if (proofForm) {
+		proofForm.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const sig = normalizeSolanaSignature(txInput?.value || '');
+			if (!sig) {
+				if (proofFeedback) {
+					proofFeedback.textContent =
+						'Please paste a valid Solana transaction signature or Solscan transaction URL.';
+					proofFeedback.classList.add('is-error');
+					proofFeedback.hidden = false;
+				}
+				txInput?.focus();
+				return;
+			}
+			const rawHandle = (githubInput?.value || '').trim().replace(/^@+/, '');
+			const handleDisplay = rawHandle ? `@${rawHandle}` : 'Anonymous Sponsor';
+			const solscanUrl = `https://solscan.io/tx/${sig}`;
+			const issueTitle = `[Solana Sponsorship] Contribution Proof — ${handleDisplay}`;
+			const issueBody = [
+				'## Solana Sponsorship & Contribution Proof',
+				'',
+				`- **GitHub Handle:** ${handleDisplay}`,
+				`- **Verified Tabvento Wallet:** \`${SOLANA_WALLET}\``,
+				`- **Transaction Signature:** \`${sig}\``,
+				`- **Solscan Verification Link:** ${solscanUrl}`,
+				'',
+				'_Submitted via Tabvento Solana Sponsorship Modal._',
+			].join('\n');
+			const issueUrl = `${GITHUB_ISSUE_BASE}?title=${encodeURIComponent(
+				issueTitle,
+			)}&body=${encodeURIComponent(issueBody)}`;
+			updateTxPreview();
+			if (proofFeedback) {
+				proofFeedback.textContent =
+					'Opening pre-filled GitHub Issue with your Solscan transaction proof...';
+				proofFeedback.classList.remove('is-error');
+				proofFeedback.hidden = false;
+			}
+			window.open(issueUrl, '_blank', 'noopener,noreferrer');
+			toast('Contribution proof prepared for GitHub verification.');
+		});
+	}
+})();

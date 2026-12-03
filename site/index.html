@@ -58,6 +58,50 @@
 					><span data-icon="sliders"></span>Connections</a
 				>
 			</nav>
+			<button
+				type="button"
+				id="sidebar-sponsor-btn"
+				class="sponsor-sol-btn sponsor-sol-sidebar"
+				data-open-solana-modal
+				aria-label="Sponsor Tabvento with Solana"
+			>
+				<svg
+					class="solana-mark"
+					viewBox="0 0 397.7 311.7"
+					width="16"
+					height="16"
+					aria-hidden="true"
+				>
+					<defs>
+						<linearGradient
+							id="sol-grad-side"
+							x1="360.88"
+							y1="351.46"
+							x2="141.21"
+							y2="-69.29"
+							gradientUnits="userSpaceOnUse"
+						>
+							<stop offset="0" stop-color="#d8ff36" />
+							<stop offset="0.52" stop-color="#22D3EE" />
+							<stop offset="1" stop-color="#9945FF" />
+						</linearGradient>
+					</defs>
+					<path
+						fill="url(#sol-grad-side)"
+						d="M64.6 237.9c2.4-2.4 5.7-3.8 9.2-3.8h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1l62.7-62.7z"
+					/>
+					<path
+						fill="url(#sol-grad-side)"
+						d="M64.6 3.8C67.1 1.4 70.4 0 73.8 0h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1L64.6 3.8z"
+					/>
+					<path
+						fill="url(#sol-grad-side)"
+						d="M333.1 120.1c-2.4-2.4-5.7-3.8-9.2-3.8H6.5c-5.8 0-8.7 7-4.6 11.1l62.7 62.7c2.4 2.4 5.7 3.8 9.2 3.8h317.4c5.8 0 8.7-7 4.6-11.1l-62.7-62.7z"
+					/>
+				</svg>
+				<span class="sponsor-sol-label">Sponsor</span>
+				<span class="sponsor-sol-tag">SOL</span>
+			</button>
 			<div class="sidebar-note">
 				<span class="tiny-cross">✳</span>
 				<p data-i18n-html="sidebar.noteTitle">
@@ -112,6 +156,49 @@
 						id="server-badge"
 						data-i18n="server.connecting"
 						><i></i>Connecting</span
+					><button
+						type="button"
+						id="topbar-sponsor-btn"
+						class="sponsor-sol-btn sponsor-sol-topbar"
+						data-open-solana-modal
+						aria-label="Sponsor Tabvento with Solana"
+					>
+						<svg
+							class="solana-mark"
+							viewBox="0 0 397.7 311.7"
+							width="14"
+							height="14"
+							aria-hidden="true"
+						>
+							<defs>
+								<linearGradient
+									id="sol-grad-top"
+									x1="360.88"
+									y1="351.46"
+									x2="141.21"
+									y2="-69.29"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop offset="0" stop-color="#d8ff36" />
+									<stop offset="0.52" stop-color="#22D3EE" />
+									<stop offset="1" stop-color="#9945FF" />
+								</linearGradient>
+							</defs>
+							<path
+								fill="url(#sol-grad-top)"
+								d="M64.6 237.9c2.4-2.4 5.7-3.8 9.2-3.8h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1l62.7-62.7z"
+							/>
+							<path
+								fill="url(#sol-grad-top)"
+								d="M64.6 3.8C67.1 1.4 70.4 0 73.8 0h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1L64.6 3.8z"
+							/>
+							<path
+								fill="url(#sol-grad-top)"
+								d="M333.1 120.1c-2.4-2.4-5.7-3.8-9.2-3.8H6.5c-5.8 0-8.7 7-4.6 11.1l62.7 62.7c2.4 2.4 5.7 3.8 9.2 3.8h317.4c5.8 0 8.7-7 4.6-11.1l-62.7-62.7z"
+							/>
+						</svg>
+						<span class="sponsor-sol-label">Sponsor</span>
+						<span class="sponsor-sol-tag">SOL</span></button
 					><button
 						class="lang-toggle"
 						id="lang-toggle"
@@ -778,6 +865,141 @@ OPENAI_API_KEY=tu_clave
 				>
 					Eliminar del historial
 				</button>
+			</div>
+		</dialog>
+		<dialog
+			id="solana-dialog"
+			class="solana-modal"
+			aria-labelledby="solana-modal-title"
+		>
+			<button
+				type="button"
+				class="icon-button solana-modal-close"
+				id="close-solana-dialog"
+				aria-label="Close Solana sponsorship modal"
+			>
+				<span data-icon="close"></span>
+			</button>
+			<div class="solana-modal-grid">
+				<div class="solana-qr-pane">
+					<span class="solana-network-pill">SOLANA MAINNET · SOL / USDC</span>
+					<div class="solana-qr-frame">
+						<img
+							src="./solana-qr.png"
+							alt="Solana Pay QR code for Tabvento wallet 3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm"
+							width="240"
+							height="240"
+						/>
+					</div>
+					<p class="solana-qr-caption">
+						Scan with Phantom, Solflare, Backpack, or any Solana Pay wallet
+					</p>
+				</div>
+				<div class="solana-info-pane">
+					<span class="eyebrow solana-modal-eyebrow"
+						>WEB3 SPONSORSHIP &amp; OPEN-SOURCE ACCESS</span
+					>
+					<h2 id="solana-modal-title">SUPPORT TABVENTO WITH SOLANA</h2>
+					<p class="solana-modal-copy">
+						Sponsor the open-source Tabvento autonomous browser agent studio or
+						verify your contribution on-chain via the Solana Network (SOL or
+						USDC).
+					</p>
+					<div class="solana-wallet-box">
+						<div class="solana-wallet-box-head">
+							<span class="small-label">OFFICIAL SOLANA WALLET</span>
+							<span class="solana-verified-pill">VERIFIED</span>
+						</div>
+						<div class="solana-wallet-box-row">
+							<code id="solana-modal-address"
+								>3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm</code
+							>
+							<button
+								type="button"
+								id="solana-modal-copy"
+								class="solana-copy-btn"
+							>
+								COPY ADDRESS
+							</button>
+						</div>
+					</div>
+					<div class="solana-modal-actions">
+						<a
+							class="button primary solana-pay-cta"
+							href="solana:3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm"
+							>OPEN IN SOLANA WALLET →</a
+						>
+						<a
+							class="button secondary solana-scan-cta"
+							href="https://solscan.io/account/3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm"
+							target="_blank"
+							rel="noopener noreferrer"
+							>VERIFY ON SOLSCAN ↗</a
+						>
+					</div>
+					<div class="solana-steps-card">
+						<ol class="solana-steps-list">
+							<li>
+								<span class="solana-step-num">01</span>
+								<span>Send SOL or USDC</span>
+							</li>
+							<li>
+								<span class="solana-step-num">02</span>
+								<span>Copy Transaction Signature</span>
+							</li>
+							<li>
+								<span class="solana-step-num">03</span>
+								<span>Submit Proof for Verification</span>
+							</li>
+						</ol>
+						<form id="solana-proof-form" class="solana-proof-form" novalidate>
+							<div class="solana-proof-fields">
+								<label class="solana-proof-field">
+									<span>GitHub Username (optional)</span>
+									<input
+										type="text"
+										id="solana-proof-github"
+										placeholder="@your-handle"
+										autocomplete="username"
+									/>
+								</label>
+								<label class="solana-proof-field">
+									<span>Solana Tx Signature or Solscan URL *</span>
+									<input
+										type="text"
+										id="solana-proof-tx"
+										placeholder="Paste Tx Signature or https://solscan.io/tx/..."
+										autocomplete="off"
+										required
+									/>
+								</label>
+							</div>
+							<div id="solana-tx-preview" class="solana-tx-preview" hidden>
+								<span>Solscan Preview:</span>
+								<a
+									id="solana-tx-preview-link"
+									href="#"
+									target="_blank"
+									rel="noopener noreferrer"
+								></a>
+							</div>
+							<p
+								id="solana-proof-feedback"
+								class="solana-proof-feedback"
+								role="status"
+								aria-live="polite"
+								hidden
+							></p>
+							<button
+								type="submit"
+								id="solana-proof-submit"
+								class="button primary solana-proof-submit"
+							>
+								Submit Contribution Proof →
+							</button>
+						</form>
+					</div>
+				</div>
 			</div>
 		</dialog>
 		<div id="toast" role="status" aria-live="polite"></div>
